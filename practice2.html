@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Practice 2 - Change Text Color & Border</title>
+  <style>
+    #sample { border: 4px solid black; padding: 10px; }
+    label { display: block; margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Practice 2 - Change Text Color & Border</h1>
+
+  <label>Red (0-255): <input id="r" type="number" min="0" max="255" value="0"></label>
+  <label>Green (0-255): <input id="g" type="number" min="0" max="255" value="0"></label>
+  <label>Blue (0-255): <input id="b" type="number" min="0" max="255" value="0"></label>
+  <label>Border Width (px): <input id="bw" type="number" min="0" max="25" value="4"></label>
+  <button id="apply">Apply</button>
+  <p id="sample">This is sample text. Change my text color and border width using the inputs above.</p>
+  <p><a href="index.html">Back to lab index</a></p>
+  <script>
+    function clamp(n, min, max) {
+      n = Number(n);
+      if (isNaN(n)) n = 0;
+      if (n < min) n = min;
+      if (n > max) n = max;
+      return n;
+    }
+    document.getElementById("apply").addEventListener("click", function () {
+      var r = clamp(document.getElementById("r").value, 0, 255);
+      var g = clamp(document.getElementById("g").value, 0, 255);
+      var b = clamp(document.getElementById("b").value, 0, 255);
+      var bw = clamp(document.getElementById("bw").value, 0, 25);
+      var color = "rgb(" + r + "," + g + "," + b + ")";
+      var sample = document.getElementById("sample");
+      sample.style.color = color;
+      sample.style.borderColor = color;
+      sample.style.borderWidth = bw + "px";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Practice 3 - Password Check</title>
+</head>
+<body>
+  <h1>Practice 3 - Password Check</h1>
+  <p>Enter a password twice. It must be at least 8 characters and both entries must match.</p>
+  <label>Password: <input id="p1" type="password"></label><br>
+  <label>Re-enter Password: <input id="p2" type="password"></label><br><br>
+  <button id="check">Verify</button>
+
+  <p id="msg"></p>
+
+  <p><a href="index.html">Back to lab index</a></p>
+
+  <script>
+    document.getElementById("check").addEventListener("click", function () {
+      var a = document.getElementById("p1").value;
+      var b = document.getElementById("p2").value;
+      var m = document.getElementById("msg");
+
+      if (a.length < 8 || b.length < 8) {
+        alert("Password must be at least 8 characters long.");
+        m.textContent = "Password is too short.";
+        return;
+      }
+      if (a !== b) {
+        alert("Passwords do not match.");
+        m.textContent = "Passwords do not match.";
+        return;
+      }
+      alert("Passwords match!");
+      m.textContent = "Success! Passwords match.";
+    });
+  </script>
+</body>
+</html>
